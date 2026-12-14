@@ -45,6 +45,7 @@ services:
       - ./data/load_seed.sh:/docker-entrypoint-initdb.d/002_load_seed.sh:ro
       - ./data/populate_derived_tables.sql:/data/populate_derived_tables.sql:ro
       - ./data/load_derived_tables.sh:/docker-entrypoint-initdb.d/003_load_derived_tables.sh:ro
+      - ${CLICKHOUSE_SETTINGS_PATH}:/etc/clickhouse-server/users.d/001_additional_user_settings.xml:ro
       - cbioportal_clickhouse_data:/var/lib/clickhouse
     networks:
       - cbio-net
